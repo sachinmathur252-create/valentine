@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+ 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine ❤️</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#ff416c,#ff4b2b);
+    font-family:'Segoe UI',sans-serif;
+}
+
+/* Floating hearts */
+.heart{
+    position:absolute;
+    color:rgba(255,255,255,0.7);
+    animation:float 6s linear infinite;
+}
+@keyframes float{
+    0%{transform:translateY(100vh);}
+    100%{transform:translateY(-10vh);}
+}
+
+.card{
+    background:#fff;
+    padding:30px;
+    border-radius:18px;
+    text-align:center;
+    width:320px;
+    box-shadow:0 15px 35px rgba(0,0,0,0.3);
+    z-index:10;
+}
+
+h2{ color:#ff416c; }
+
+button{
+    padding:10px 22px;
+    border:none;
+    border-radius:25px;
+    font-size:16px;
+    cursor:pointer;
+    margin:8px;
+}
+
+.yes{ background:#ff416c;color:#fff; }
+.no{ background:#ddd; }
+
+p{
+    font-size:14px;
+    color:#444;
+    line-height:1.5;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="box">
+    <h2>Shadi krogi humse? 💖</h2>
+    <p id="msg"></p>
+    <button class="yes" onclick="yesClick()">Yes 😍</button>
+    <button class="no" onclick="noClick()">No 🙈</button>
+</div>
+
+<script>
+// hearts
+for(let i=0;i<25;i++){
+    let h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="❤️";
+    h.style.left=Math.random()*100+"vw";
+    h.style.fontSize=(14+Math.random()*20)+"px";
+    h.style.animationDuration=(3+Math.random()*4)+"s";
+    document.body.appendChild(h);
+}
+
+// emotional lines
+let lines=[
+"Please baby maan jao yrr 🥺",
+"Sorry baby, galti ho gayi 😞",
+"Aage se kabhi nahi karunga 🙏",
+"Tum meri duniya ho 💖",
+"Tumhare bina sab adhoora hai 😢",
+"Ek chance aur de do 🥺",
+"Sach me sudhar jaunga 😭",
+"Humesha khush rekhuga❤️",
+"Mera baccha maan jao 😘",
+"control nhi krunga 😢",
+"sari baate manunga🥺",
+"pyaar krunga bhot sara 😭",
+"meri sia gussa nhi beta❤️",
+"aapko meri ksm hai  😘",
+"I’m really really sorry baby 💔"
+];
+
+let index=0;
+
+function noClick(){
+    if(index < lines.length){
+        document.getElementById("msg").innerText = lines[index];
+        index++;
+    }else{
+        document.getElementById("msg").innerHTML =
+        "<b>ab toh maan ja yrr gussa nhi kr😍❤️</b>";
+        document.querySelector(".no").style.display="none";
+    }
+}
+
+function yesClick(){
+    document.getElementById("box").innerHTML=
+    "<h2>Hayeeeeee.... ❤️🥰</h2><p>Maan gyi meri sia 😘</p>";
+}
+</script>
+
+</body>
+</html>
+
+
+    
+
+
+    
+</body>
+</html>
